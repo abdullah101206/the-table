@@ -1,0 +1,81 @@
+.page {
+    min-height: 100vh;
+    background-color: #3a2f7a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    background: #ffffff;
+    width: 700px;
+    padding: 30px 40px;
+    border-radius: 8px;
+}
+
+.title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: bold;
+    color: #222;
+}
+
+.subtitle {
+    margin-top: 6px;
+    color: #666;
+    font-size: 14px;
+}
+
+.section {
+    margin-top: 30px;
+}
+
+.label {
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.checkbox-row {
+    display: flex;
+    gap: 40px;
+}
+
+.checkbox-row label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+
+.actions {
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.back-btn {
+    background: #e5e7f0;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    color: #333;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background: #d6d8e5;
+}
+
+.submit-btn {
+    background: #22c55e;
+    border: none;
+    padding: 10px 26px;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}

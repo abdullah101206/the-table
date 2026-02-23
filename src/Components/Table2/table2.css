@@ -1,0 +1,99 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #2b235a, #3b2f7a);
+  padding: 40px;
+}
+
+.edu-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.edu-box {
+  width: 900px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 30px 40px;
+}
+
+.edu-box h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e5e7ef;
+  margin: 20px 0;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+}
+
+.field {
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.section {
+  font-weight: 600;
+  margin-top: 10px;
+  display: block;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 14px;
+  border: 1px solid #cfd3e1;
+  border-radius: 4px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #3b6cff;
+}
+
+small {
+  display: block;
+  font-size: 12px;
+  color: #6c6f7a;
+  margin-top: 5px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+button {
+  padding: 10px 32px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+button.back {
+  background: #e6e8f2;
+  color: #000;
+}
+
+button.next {
+  background: #3568ff;
+  color: #fff;
+}
