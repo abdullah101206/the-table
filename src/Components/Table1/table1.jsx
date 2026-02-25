@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import './table1.css';
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import "./table1.css";
 
 const Table1 = () => {
+    const navigate = useNavigate();
 
     const countries = [
         'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola', 'Antigua and Barbuda', 'Argentina', 'Armenia', 'Australia', 'Austria', 'Azerbaijan',
@@ -30,131 +31,196 @@ const Table1 = () => {
         'Yemen',
         'Zambia', 'Zimbabwe'
     ];
+
     const days = Array.from({ length: 31 }, (_, i) => i + 1);
     const months = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
     ];
     const currentYear = new Date().getFullYear();
-    const years = [];
-    for (let y = 1992; y <= currentYear; y++) years.push(y);
-    const [handleForm, SetHandleForm] = useState({
-        firstName: '', middleName: '', lastName: '', gender: '', country: '', day: '', month: '', year: '',
-        email: '', number: '', address1: '', address2: '', city: '', state: '', zip: '', emergencyFirst: '',
-        emergencyLast: '', relation: '', phone: '', language: ''
+    const years = Array.from({ length: currentYear - 1991 }, (_, i) => 1992 + i);
+
+    const [formData, setFormData] = useState({
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        gender: "",
+        country: "",
+        day: "",
+        month: "",
+        year: "",
+        email: "",
+        phone: "",
+        address1: "",
+        address2: "",
+        city: "",
+        state: "",
+        zip: "",
+        emergencyEmail: "",
+        relation: "",
+        language: ""
     });
-    const formData = (e) => {
+
+    const handleChange = (e) => {
         const { name, value } = e.target;
-        SetHandleForm(prev => ({
-            ...prev, [name]: value
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value
         }));
-    };  
-    const Next = (e) => {
-        e.preventDefault();
-        console.log('Next Button', handleForm);
     };
-    const navigate = useNavigate();
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log("Form Submitted:", formData);
+        navigate("/table2");
+    };
 
     return (
-        <>
-            <div className="container">
+        <div className="container">
+            <form onSubmit={handleSubmit}>
                 <h2 className="title">COLLEGE ADMISSIONS FORM</h2>
                 <p className="subtitle">Enter your admission information below</p>
                 <hr />
                 <label className="section-label">Name</label>
                 <div className="row three">
-                    <input type="text" name="firstName" value={handleForm.firstName} onChange={formData} />
-                    <input type="text" name="middleName" value={handleForm.middleName} onChange={formData} />
-                    <input type="text" name="lastName" value={handleForm.lastName} onChange={formData} />
-                </div>
-                <div className="row three labels">
-                    <span>First Name</span>
-                    <span>Middle Initial</span>
-                    <span>Last Name</span>
+                    <input type="text" name="firstName" value={formData.firstName} onChange={handleChange} required />
+                    <input type="text" name="middleName" value={formData.middleName} onChange={handleChange} />
+                    <input type="text" name="lastName" value={formData.lastName} onChange={handleChange} required />
                 </div>
                 <label className="section-label">Birth Date</label>
                 <div className="row three">
-                    <select name="month" value={handleForm.month} onChange={formData}>
-                        <option value="">Please select a month</option>
-                        {months.map(m => <option key={m}>{m}</option>)}
+                    <select name="month" value={formData.month} onChange={handleChange} required>
+                        <option value="">Month</option>
+                        {months.map((m) => (
+                            <option key={m} value={m}>{m}</option>
+                        ))}
                     </select>
-                    <select name="day" value={handleForm.day} onChange={formData}>
-                        <option value="">Please select a day</option>
-                        {days.map(d => <option key={d}>{d}</option>)}
+
+                    <select name="day" value={formData.day} onChange={handleChange} required>
+                        <option value="">Day</option>
+                        {days.map((d) => (
+                            <option key={d} value={d}>{d}</option>
+                        ))}
                     </select>
-                    <select name="year" value={handleForm.year} onChange={formData}>
-                        <option value="">Please select a year</option>
-                        {years.map(y => <option key={y}>{y}</option>)}
+
+                    <select name="year" value={formData.year} onChange={handleChange} required>
+                        <option value="">Year</option>
+                        {years.map((y) => (
+                            <option key={y} value={y}>{y}</option>
+                        ))}
                     </select>
                 </div>
-                <div className="row three labels">
-                    <span>Month</span>
-                    <span>Day</span>
-                    <span>Year</span>
-                </div>
+
                 <div className="row two">
                     <div>
                         <label className="section-label">Gender</label>
                         <div className="inline">
-                            <input type="radio" name="gender" value="Male" onChange={formData} /> Male
-                            <input type="radio" name="gender" value="Female" onChange={formData} /> Female
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="gender"
+                                    value="Male"
+                                    checked={formData.gender === "Male"}
+                                    onChange={handleChange}
+                                /> Male
+                            </label>
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="gender"
+                                    value="Female"
+                                    checked={formData.gender === "Female"}
+                                    onChange={handleChange}
+                                /> Female
+                            </label>
                         </div>
                     </div>
+
                     <div>
-                        <label className="section-label">Of which country are you a citizen?</label>
-                        <select name="country" value={handleForm.country} onChange={formData}>
-                            <option value="">Please Select</option>
-                            {countries.map(c => <option key={c}>{c}</option>)}
+                        <label className="section-label">Country</label>
+                        <select name="country" value={formData.country} onChange={handleChange} required>
+                            <option value="">Select Country</option>
+                            {countries.map((c) => (
+                                <option key={c} value={c}>{c}</option>
+                            ))}
                         </select>
                     </div>
                 </div>
+
                 <div className="row two">
                     <div>
                         <label className="section-label">Phone</label>
-                        <input type="text" name="phone" value={handleForm.phone} onChange={formData} />
-                        <small>(000) 000-0000</small>
+                        <input type="tel" name="phone" value={formData.phone} onChange={handleChange} required />
                     </div>
+
                     <div>
-                        <label className="section-label">E-mail Address</label>
-                        <input type="text" name="email" value={handleForm.email} onChange={formData} />
-                        <small>example@example.com</small>
+                        <label className="section-label">Email</label>
+                        <input type="email" name="email" value={formData.email} onChange={handleChange} required />
                     </div>
                 </div>
+
                 <label className="section-label">Mailing Address</label>
-                <input type="text" className="full" />
-                <small>Street Address</small>
-                <input type="text" className="full" />
-                <small>Street Address Line 2</small>
+                <input type="text" name="address1" value={formData.address1} onChange={handleChange} placeholder="Street Address" required />
+                <input type="text" name="address2" value={formData.address2} onChange={handleChange} placeholder="Address Line 2" />
+
                 <div className="row two">
-                    <div>
-                        <input type="text" />
-                        <small>City</small>
-                    </div>
-                    <div>
-                        <input type="text" />
-                        <small>State / Province</small>
-                    </div>
+                    <input type="text" name="city" value={formData.city} onChange={handleChange} placeholder="City" required />
+                    <input type="text" name="state" value={formData.state} onChange={handleChange} placeholder="State / Province" required />
                 </div>
-                <input type="text" />
-                <small>Postal / Zip Code</small>
+
+                <input type="text" name="zip" value={formData.zip} onChange={handleChange} placeholder="Postal / Zip Code" required />
+
                 <label className="section-label">Emergency Contact</label>
                 <div className="row two">
-                    <input type="text" placeholder="E-mail Address" />
-                    <input type="text" placeholder="Relationship" />
+                    <input
+                        type="email"
+                        name="emergencyEmail"
+                        value={formData.emergencyEmail}
+                        onChange={handleChange}
+                        placeholder="Emergency Email"
+                        required
+                    />
+                    <input
+                        type="text"
+                        name="relation"
+                        value={formData.relation}
+                        onChange={handleChange}
+                        placeholder="Relationship"
+                        required
+                    />
                 </div>
+
                 <label className="section-label">
-                    Do you speak any languages other than English?
+                    Do you speak any language other than English?
                 </label>
                 <div className="inline">
-                    <input type="radio" name="language" value="Yes" onChange={formData} /> Yes
-                    <input type="radio" name="language" value="No" onChange={formData} /> No
+                    <label>
+                        <input
+                            type="radio"
+                            name="language"
+                            value="Yes"
+                            checked={formData.language === "Yes"}
+                            onChange={handleChange}
+                        /> Yes
+                    </label>
+                    <label>
+                        <input
+                            type="radio"
+                            name="language"
+                            value="No"
+                            checked={formData.language === "No"}
+                            onChange={handleChange}
+                        /> No
+                    </label>
                 </div>
+
                 <hr />
                 <div className="btn-wrap">
-                    <button className="next_btn" onClick={() => navigate("/table2")}>Next</button>
+                    <button type="submit" className="next_btn">Next</button>
                 </div>
-            </div>
-        </>
+            </form>
+        </div>
     );
 };
-export default Table1
+
+export default Table1;

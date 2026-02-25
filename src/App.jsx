@@ -5,7 +5,7 @@ import Table2 from './Components/Table2/table2'
 import Table3 from './Components/Table3/table3'
 // import Practicetable from './Components/Practicetable/Practicetable.jsx'
 import { Route, Routes } from 'react-router-dom'
-import { RiTable3 } from 'react-icons/ri'
+// import { RiTable3 } from 'react-icons/ri'
 
 function App() {
 
